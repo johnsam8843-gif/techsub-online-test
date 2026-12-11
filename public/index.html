@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>TechSub Marketing Agent — Laptop Copy</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Verdana,Geneva,"Segoe UI",Arial,sans-serif;color:#102a6b;background:#eef3ff;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:48px}
+.backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#fff 0%,#e8efff 55%,#ffe9ea 100%)}
+.backdrop i{position:absolute;border-radius:50%;opacity:.16;animation:drift 14s ease-in-out infinite alternate}
+.backdrop i:nth-child(1){width:340px;height:340px;background:#1450c8;left:-110px;top:-90px}
+.backdrop i:nth-child(2){width:260px;height:260px;background:#e01f2d;right:-90px;top:22%;animation-delay:-4s}
+.backdrop i:nth-child(3){width:200px;height:200px;background:#1450c8;left:12%;bottom:-90px;animation-delay:-8s}
+.backdrop i:nth-child(4){width:120px;height:120px;background:#e01f2d;right:16%;bottom:8%;animation-delay:-2s}
+@keyframes drift{from{transform:translateY(0) scale(1)}to{transform:translateY(46px) scale(1.12)}}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 56px;text-align:center}
+.view{display:none}
+.view.active{display:block;animation:slideIn .45s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:3px solid #1450c8;border-radius:22px;padding:26px 20px;margin:16px 0;box-shadow:0 10px 28px rgba(16,42,107,.14)}
+.notice{border-color:#e01f2d;background:#fff5f5;color:#8f0f1a;font-weight:700;line-height:1.55;font-size:15px}
+h1{margin:4px 0 8px;font-size:clamp(30px,7vw,56px);letter-spacing:.5px;color:#0b2f7a;line-height:1.08}
+.tagline{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(18px,4.5vw,28px);font-weight:800;color:#e01f2d;margin:0}
+.rocket{flex:0 0 auto;width:44px;height:44px;animation:bob 1.8s ease-in-out infinite;cursor:pointer;background:none;border:0;padding:0;min-height:44px}
+.rocket.launch{animation:launch 1.1s ease-in forwards}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(-8px) rotate(14deg)}}
+@keyframes launch{40%{transform:translate(26px,-34px) rotate(24deg)}100%{transform:translate(70px,-90px) rotate(30deg);opacity:0}}
+h2{font-size:clamp(24px,5.5vw,36px);margin:0 0 10px;color:#0b2f7a}
+h3{font-size:21px;margin:0 0 8px;color:#0b2f7a}
+p{line-height:1.6}
+.sub{font-size:17px;margin:0}
+.menu{display:grid;gap:14px;max-width:520px;margin:20px auto 4px}
+.menu button,.primary,.backbtn,.savebtn{border:0;border-radius:16px;padding:15px 20px;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(90deg,#1450c8,#0b2f7a);box-shadow:0 6px 0 #081f52;transition:transform .15s,box-shadow .15s,filter .15s;width:100%}
+.menu button:nth-child(even){background:linear-gradient(90deg,#e01f2d,#b30f1d);box-shadow:0 6px 0 #6f0812}
+.menu button:hover,.primary:hover,.backbtn:hover,.savebtn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.menu button:active,.primary:active,.backbtn:active,.savebtn:active{transform:translateY(3px);box-shadow:0 2px 0 #081f52}
+.backbtn{width:auto;background:#fff;color:#1450c8;border:3px solid #1450c8;box-shadow:none;font-size:16px;padding:11px 22px}
+.primary{background:linear-gradient(90deg,#e01f2d,#b30f1d);box-shadow:0 6px 0 #6f0812}
+label{display:block;font-weight:800;color:#0b2f7a;margin:20px 0 7px;text-align:center}
+input[type=text],input[type=email],input[type=number],input[type=date],select,textarea{width:100%;padding:13px 14px;border:2px solid #9db8ee;border-radius:12px;background:#f7faff;color:#102a6b;text-align:center}
+textarea{min-height:96px;resize:vertical;text-align:left;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffd0d4;border-color:#e01f2d}
+.hint{font-size:13px;color:#4a5f92;margin:6px 0 0;line-height:1.5}
+fieldset{border:3px solid #d7e3ff;border-radius:18px;margin:24px 0;padding:8px 16px 20px;background:#fbfcff}
+legend{font-weight:900;color:#e01f2d;padding:0 10px;font-size:18px}
+.choice{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:2px solid #d7e3ff;border-radius:14px;padding:14px;margin:12px 0;cursor:pointer;font-weight:400;color:#102a6b}
+.choice input{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:#e01f2d}
+.choice b{color:#0b2f7a}
+.subchoice{display:none;background:#eef3ff;border-radius:12px;padding:12px;margin:-4px 0 14px}
+.subchoice.show{display:block;animation:slideIn .3s ease both}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.pills label{margin:0;font-weight:700}
+.pills input{position:absolute;opacity:0}
+.pills span{display:inline-block;padding:12px 18px;border:2px solid #1450c8;border-radius:999px;background:#fff;color:#1450c8;min-height:48px}
+.pills input:checked+span{background:#e01f2d;border-color:#e01f2d;color:#fff}
+.pills input:focus-visible+span{outline:3px solid #ffd0d4}
+.templates{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.tpl{background:none;border:0;padding:6px;border-radius:18px;transition:transform .15s}
+.tpl:hover{transform:translateY(-4px)}
+.tpl .phone{border:3px solid #222;border-radius:22px;overflow:hidden;background:#fff;aspect-ratio:9/16.5;display:flex;flex-direction:column;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.tpl.selected .phone{border-color:#e01f2d;outline:4px solid #ffd0d4}
+.tpl .tlabel{display:block;margin-top:8px;font-weight:800;color:#0b2f7a}
+.tpl.selected .tlabel{color:#e01f2d}
+.ph-head{height:13%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:11px;letter-spacing:1px;padding:2px}
+.ph-line{height:7px;border-radius:4px;background:#c9d6f5;margin:7px 12px 0}
+.ph-line.short{margin-left:26px;margin-right:26px}
+.ph-line.red{background:#f3a7ad}
+.ph-img{margin:10px 10px 2px;border-radius:10px;flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.9);font-size:22px}
+.ph-img.empty{background:#fff;border:2px dashed #9db8ee;color:#7d93c4;font-size:11px;font-weight:700;padding:6px}
+.ph-price{font-weight:900;color:#b30f1d;font-size:12px;margin:5px 2px 0;line-height:1.35}
+.ph-btn{margin:9px 14px 12px;border-radius:999px;color:#fff;font-weight:800;font-size:11px;padding:7px 2px}
+.msg{display:none;border-radius:14px;padding:14px 16px;font-weight:700;line-height:1.55;margin:18px 0}
+.msg.show{display:block;animation:slideIn .3s ease both}
+.msg.err{background:#ffe3e5;color:#8f0f1a;border:2px solid #e01f2d}
+.msg.ok{background:#e2f6e6;color:#145c26;border:2px solid #2e9e4f}
+.progressbar{height:20px;background:#dbe6ff;border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.progressbar i{display:block;height:100%;background:linear-gradient(90deg,#1450c8,#e01f2d);border-radius:999px;transition:width .5s ease}
+.steps{display:grid;gap:10px;margin-top:16px}
+.step{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#f7faff;border:2px solid #d7e3ff;border-radius:14px;padding:12px 14px;color:#102a6b;font-weight:700;transition:transform .15s}
+.step:hover{transform:translateX(4px)}
+.badge{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:#8aa3d6;animation:bob 2.4s ease-in-out infinite}
+.step.done .badge{background:#2e9e4f}
+.step.working .badge{background:#e01f2d}
+.step .state{margin-left:auto;font-size:13px;font-weight:900;white-space:nowrap}
+.step.done .state{color:#145c26}.step.working .state{color:#b30f1d}.step .state{color:#5a6f9e}
+.detail{text-align:left;line-height:1.65}
+.detail p{margin:8px 0}
+.detail .center{text-align:center}
+.campaign{background:#f7faff;border:2px solid #d7e3ff;border-radius:14px;padding:14px 16px;margin:12px 0}
+.campaign b{color:#b30f1d}
+.result{border:2px solid #d7e3ff;border-radius:14px;padding:14px;margin:12px 0;background:#fbfcff;line-height:1.6}
+.verdict{font-weight:900;font-size:18px}
+.verdict.under{color:#145c26}.verdict.over{color:#b30f1d}
+.rule textarea{min-height:110px}
+.savebtn{width:auto;font-size:16px;padding:12px 28px;margin-top:12px}
+.history{text-align:left;line-height:1.6}
+.history li{margin:8px 0}
+.empty{color:#4a5f92}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.chips button{border:2px solid #1450c8;background:#eef3ff;color:#0b2f7a;border-radius:999px;padding:9px 14px;font-weight:800;min-height:44px}
+.chips button:hover{background:#1450c8;color:#fff}
+.badge-note{display:inline-block;background:#fff3cd;border:2px solid #d9a400;color:#6b5200;border-radius:999px;padding:9px 16px;font-weight:800;line-height:1.4}
+.rednote{color:#b30f1d;font-weight:900}
+.goldnote{background:#fff8e1;border:2px solid #d9a400;color:#6b5200;border-radius:14px;padding:14px 16px;font-weight:700;line-height:1.55;margin:18px 0}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.tile{background:#0b2f7a;color:#fff;border-radius:14px;padding:12px 18px;font-weight:900}
+.livebadge{display:inline-block;background:#2e9e4f;color:#fff;border-radius:999px;padding:6px 14px;font-weight:900}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.metric{background:#fff;border:2px solid #d7e3ff;border-radius:12px;padding:10px}
+.metric b{display:block;font-size:20px;color:#0b2f7a}
+.stepdetail{font-size:14px;color:#33497d;line-height:1.55;margin:4px 0 12px;text-align:left;padding:0 6px}
+.toggle{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.toggle button{border:3px solid #1450c8;background:#fff;color:#1450c8;border-radius:999px;padding:11px 20px;font-weight:900}
+.toggle button.on{background:#e01f2d;border-color:#e01f2d;color:#fff}
+.filebtn{display:block;background:linear-gradient(90deg,#1450c8,#0b2f7a);color:#fff;border-radius:16px;padding:16px;cursor:pointer;margin:14px 0 6px}
+.filebtn small{display:block;font-weight:400;margin-top:4px}
+.filebtn input{margin-top:10px;color:#fff;width:100%}
+.prefix{display:flex;align-items:center;gap:0}
+.prefix span{background:#1450c8;color:#fff;font-weight:900;padding:13px 16px;border-radius:12px 0 0 12px}
+.prefix input{border-radius:0 12px 12px 0}
+@media(max-width:640px){.templates{grid-template-columns:repeat(2,1fr)}.card{padding:22px 14px}.wrap{padding:12px 10px 48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<main class="wrap">
+
+<!-- FRONT PAGE -->
+<section class="view active" id="view-home">
+  <div class="card notice">ONLINE TEST COPY — test only, free Render + Neon. It does NOT talk to Muse AI automatically — use Muse chat alongside it to do the work. It does NOT run live ads, send emails, or connect to Facebook or WordPress. Products added here do NOT sync to your Muse dashboard, and products in Muse do NOT sync here.</div>
+  <div class="card">
+    <h1>TECHSUB MARKETING AGENT</h1>
+    <p class="tagline"><span>BUILD - Run Ads and Scale</span>
+      <button class="rocket" id="rocket" type="button" aria-label="Launch the rocket" title="Tap to launch">
+        <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M32 3c9 7 13 17 13 28l-7 9H26l-7-9c0-11 4-21 13-28z" fill="#fff" stroke="#1450c8" stroke-width="3"/><circle cx="32" cy="24" r="6" fill="#bcd2ff" stroke="#1450c8" stroke-width="3"/><path d="M20 34c-6 3-9 9-10 16l11-5zM44 34c6 3 9 9 10 16l-11-5z" fill="#e01f2d"/><path d="M27 43h10l-5 15z" fill="#ffb020"/></svg>
+      </button>
+    </p>
+  </div>
+  <div class="card">
+    <h2>Welcome to TechSub Marketing Agent</h2>
+    <p class="sub">Build landing page, run ads, scale your ads from one app.</p>
+  </div>
+  <div class="card">
+    <h2>What are you doing today?</h2>
+    <nav class="menu">
+      <button type="button" data-go="add">Add New Product</button>
+      <button type="button" data-go="progress">Check Progress</button>
+      <button type="button" data-go="running">Running Products</button>
+      <button type="button" data-go="results">Ad Results</button>
+      <button type="button" data-go="rules">My Rules</button>
+    </nav>
+  </div>
+</section>
+
+<!-- ADD NEW PRODUCT -->
+<section class="view" id="view-add">
+  <button class="backbtn" type="button" data-go="home">← Back to Welcome</button>
+  <div class="card">
+    <h2>Add New Product</h2>
+    <form id="productForm" novalidate>
+      <p class="sub">Give the agent your product and it does the rest — landing page, order form, creatives, ad copy, video prompts and ads.</p>
+      <p><span class="badge-note">Almost every box is optional — only Ad setup (ad account, Page and budgeting) is compulsory.</span></p>
+      <div class="chips">
+        <button type="button" data-stepgo="step1">1 Your product</button>
+        <button type="button" data-stepgo="step2">2 Price &amp; delivery</button>
+        <button type="button" data-stepgo="step3">3 Landing page</button>
+        <button type="button" data-stepgo="step4">4 Note to the agent</button>
+        <button type="button" data-stepgo="step5">5 Campaign structures</button>
+        <button type="button" data-stepgo="step6">6 Ad setup</button>
+        <button type="button" data-stepgo="step7">7 Maximum cost per order</button>
+      </div>
+
+      <fieldset id="step1"><legend>1 · Your product</legend>
+        <label>Input link, picture or video of product here</label>
+        <div class="toggle">
+          <button type="button" id="togLink" class="on">I have a link</button>
+          <button type="button" id="togFile">I have a picture / video</button>
+        </div>
+        <div id="linkBox"><input type="text" id="pLink" placeholder="Paste the link here"></div>
+        <div id="fileBox" style="display:none">
+          <label class="filebtn">Input picture or video of product here<small>From your phone or computer, up to 12MB</small>
+          <input type="file" id="pFile" accept="image/*,video/*"></label>
+          <p class="hint" id="pFileName">Only the file name is stored. Nothing is uploaded anywhere.</p>
+        </div>
+        <label for="pName">Product name</label>
+        <input type="text" id="pName" placeholder="e.g. GearLight S1000 Flashlight">
+        <label for="pInfo">All information needed for the landing page</label>
+        <textarea id="pInfo" placeholder="What is it? What does it do? Who is it for? e.g. It lights up a whole dark area. For car owners and people with dark compounds."></textarea>
+        <fieldset><legend>Input contact details here</legend>
+          <label for="pEmail">Order email</label>
+          <input type="email" id="pEmail" value="techshubdigitals7833@gmail.com">
+          <p class="hint">Already filled in with your usual order email. Change it only if this product is different.</p>
+          <label for="pWhatsapp">WhatsApp number (optional)</label>
+          <input type="text" id="pWhatsapp" placeholder="Leave blank if you do not want WhatsApp on this page">
+          <p class="hint">WhatsApp will only show on the landing page if you fill this in for this product.</p>
+        </fieldset>
+        <p class="rednote">Note: Ensure to have Fluent Form installed.</p>
+      </fieldset>
+
+      <fieldset id="step2"><legend>2 · Price &amp; delivery</legend>
+        <label for="pPrice1">Price for 1 piece (₦)</label>
+        <input type="text" id="pPrice1" placeholder="30000">
+        <label for="pPrice2">Price for 2 pieces (₦)</label>
+        <input type="text" id="pPrice2" placeholder="55000">
+        <label for="pPrice3">Price for 3 pieces (₦)</label>
+        <input type="text" id="pPrice3" placeholder="75000">
+        <label for="pDelivery">Delivery condition</label>
+        <input type="text" id="pDelivery" value="Free delivery nationwide · Pay on delivery">
+        <label for="pThankyou">Thank-you page / redirection link for this form</label>
+        <input type="text" id="pThankyou" placeholder="Paste the thank-you page link for this product's form">
+        <p class="hint">This starts blank on purpose — there is no default. Type the link this product's form should send people to after ordering. If you leave it blank, the agent will ask you for it before creating the form. It will not guess.</p>
+        <p class="rednote">Note: Ensure to have Fluent Form installed.</p>
+      </fieldset>
+
+      <fieldset id="step3"><legend>3 · Landing page</legend>
+        <label for="pDiscount">Input discount or offer here, if any (optional)</label>
+        <input type="text" id="pDiscount" placeholder="e.g. 50% discount today only, or buy 2 get 1 free">
+        <p><b>Choose a template by picture</b></p>
+        <p class="hint">Do not choose by name. Look at the pictures side by side and tap the one that looks like the page you want on mobile.</p>
+        <div class="templates" id="templateGrid"></div>
+        <p class="hint">Template 8: naira prices only.</p>
+        <p class="hint" id="templateChosen">No template chosen yet.</p>
+        <button class="savebtn" type="button" id="noTemplate">No picture — agent, use my usual way</button>
+        <fieldset><legend>Add your own template</legend>
+          <label for="tplLink">Paste a template link</label>
+          <input type="text" id="tplLink" placeholder="Paste the link here">
+          <button class="savebtn" type="button" id="addTplLink">Add this template</button>
+          <label for="tplFile">…or choose an Elementor .json file</label>
+          <input type="file" id="tplFile" accept=".json,application/json">
+          <p class="hint">Only the file name is stored. Your template appears in the picker above straight away.</p>
+        </fieldset>
+      </fieldset>
+
+      <fieldset id="step4"><legend>4 · Note to the agent</legend>
+        <label for="pNote">Note to the agent — tell the agent what to do differently on this landing page before it proceeds</label>
+        <textarea id="pNote" placeholder="e.g. On this page, use the red colour. Put the video first. Do not use the countdown timer."></textarea>
+      </fieldset>
+
+      <fieldset id="step5"><legend>5 · Campaign structures — tick all three or only one</legend>
+        <div class="pills">
+          <button class="savebtn" type="button" id="tickAll" style="margin:0">Tick all three</button>
+          <button class="savebtn" type="button" id="clearAll" style="margin:0;background:#fff;color:#1450c8;border:3px solid #1450c8">Clear all</button>
+        </div>
+        <label class="choice"><input type="checkbox" class="struct" value="1"><span><b>Structure 1 — Detailed Targeting:</b> whole Nigeria; age 25–60; detailed interests Engaged Shoppers, Online Shopping, Frequent Travelers, Facebook Access / Facebook mobile user; placements ONLY Facebook Feed, Facebook Reels and Facebook Video Feeds; budget at ad set level (ABO).</span></label>
+        <div class="subchoice" id="gender1"><b>Who is this for?</b><div class="pills">
+          <label><input type="radio" name="gender1" value="Men only"><span>Men only</span></label>
+          <label><input type="radio" name="gender1" value="Women only"><span>Women only</span></label></div></div>
+        <label class="choice"><input type="checkbox" class="struct" value="2"><span><b>Structure 2 — Zero Targeting:</b> whole Nigeria; age 25–60; NO detailed targeting; placements ONLY Facebook Feed, Facebook Reels and Facebook Video Feeds; budget at campaign level (CBO).</span></label>
+        <div class="subchoice" id="gender2"><b>Who is this for?</b><div class="pills">
+          <label><input type="radio" name="gender2" value="Men only"><span>Men only</span></label>
+          <label><input type="radio" name="gender2" value="Women only"><span>Women only</span></label></div></div>
+        <label class="choice"><input type="checkbox" class="struct" value="3"><span><b>Structure 3 — Test Structure:</b> 1 campaign, 1 ad set, 2 ads; budget at campaign level (CBO); targeting ONLY these 9 states: Lagos, Delta, Rivers, Cross River, Abuja (FCT), Kaduna, Kano, Osun, Oyo; age 25–60; placements ALL Facebook placements.</span></label>
+        <div class="subchoice" id="gender3"><b>Who is this for?</b><div class="pills">
+          <label><input type="radio" name="gender3" value="Men only"><span>Men only</span></label>
+          <label><input type="radio" name="gender3" value="Women only"><span>Women only</span></label></div>
+          <p style="margin:16px 0 0"><b>The 2 ads should use…</b></p><div class="pills">
+          <label><input type="radio" name="struct3media" value="Two images the agent generates"><span>Two images the agent generates</span></label>
+          <label><input type="radio" name="struct3media" value="Two videos I will provide"><span>Two videos I will provide</span></label>
+          <label><input type="radio" name="struct3media" value="Ask me first"><span>Ask me first</span></label></div></div>
+      </fieldset>
+
+      <fieldset id="step6"><legend>6 · Ad setup (compulsory)</legend>
+        <label for="pAdAccount">Ad Account</label>
+        <input type="text" id="pAdAccount" placeholder="e.g. Ad Account 1">
+        <label for="pPage">Facebook Page</label>
+        <input type="text" id="pPage" placeholder="e.g. Shopify">
+        <label for="pPixel">Pixel</label>
+        <input type="text" id="pPixel" placeholder="e.g. Pixel 1">
+        <label for="pBudget">Budgeting per day</label>
+        <input type="text" id="pBudget" placeholder="e.g. 10000">
+        <p class="hint">Budget level (CBO or ABO) and how many campaigns are set by the Campaign structures you ticked above — one campaign per structure.</p>
+      </fieldset>
+
+      <fieldset id="step7"><legend>7 · Maximum cost per order</legend>
+        <label for="pMaxCost">What is the maximum cost per order for this particular product?</label>
+        <div class="prefix"><span>₦</span><input type="text" id="pMaxCost" placeholder="Type the amount here, e.g. 4000"></div>
+        <p class="hint">Maximum cost per purchase for this product only. Leave blank if you have not decided.</p>
+        <label class="choice"><input type="checkbox" id="startAgent" checked><span><b>Start the agent now</b><br>It will study the product, build the landing page and order form, make the image creatives, write the ad copy and the 2 video prompts. You just watch the progress.</span></label>
+      </fieldset>
+
+      <div class="msg" id="formMsg" role="status"></div>
+      <button class="primary" type="submit">Add New Product</button>
+    </form>
+  </div>
+</section>
+
+<!-- CHECK PROGRESS -->
+<section class="view" id="view-progress">
+  <button class="backbtn" type="button" data-go="home">← Back to Welcome</button>
+  <div class="card"><h2>Check Progress</h2>
+  <p class="sub">Tap a product to see its progress. In the detail view, tap a step to change it: Not started → Working → Done.</p>
+  <div id="progressList"></div></div>
+</section>
+
+<!-- RUNNING PRODUCTS -->
+<section class="view" id="view-running">
+  <button class="backbtn" type="button" data-go="home">← Back to Welcome</button>
+  <div class="card"><h2>Running Product</h2>
+  <p class="sub">A product shows here once it was uploaded, its landing page was designed, everything was done and its ad has been run. Tap a product to see exactly how it is running.</p>
+  <div id="runningList"></div></div>
+</section>
+
+<!-- ADD RESULTS -->
+<section class="view" id="view-results">
+  <button class="backbtn" type="button" data-go="home">← Back to Welcome</button>
+  <div class="card"><h2>Ad Results</h2>
+    <p class="sub">Each product is judged against its own maximum cost per order — the amount typed for that product after its ad details. There is no default amount. Results are checked automatically every morning and emailed to johnsam8843@gmail.com.</p>
+    <div class="pills" style="margin:16px 0">
+      <button class="savebtn" type="button" id="checkNow" style="margin:0">Check results now</button>
+      <button class="savebtn" type="button" id="emailReport" style="margin:0">Email me the report</button>
+    </div>
+    <div class="msg" id="adMsg" role="status"></div>
+    <div id="campaignCards"></div>
+    <h3 style="margin-top:30px">Add a result by hand</h3>
+    <form id="resultForm">
+      <label for="rProduct">Pick a product</label>
+      <select id="rProduct"></select>
+      <label for="rDate">Date</label>
+      <input type="date" id="rDate">
+      <label for="rSpend">Spend (₦)</label>
+      <input type="number" id="rSpend" min="0" step="any" placeholder="e.g. 10000">
+      <label for="rClicks">Clicks</label>
+      <input type="number" id="rClicks" min="0" step="1" placeholder="e.g. 120">
+      <label for="rPurchases">Purchases</label>
+      <input type="number" id="rPurchases" min="0" step="1" placeholder="e.g. 3">
+      <label for="rImpressions">Impressions</label>
+      <input type="number" id="rImpressions" min="0" step="1" placeholder="e.g. 5000">
+      <div class="msg" id="resultMsg" role="status"></div>
+      <button class="primary" type="submit">Save result</button>
+    </form>
+    <h3 style="margin-top:30px">Past results</h3>
+    <div id="resultsList"></div>
+  </div>
+</section>
+
+<!-- MY RULES -->
+<section class="view" id="view-rules">
+  <button class="backbtn" type="button" data-go="home">← Back to Welcome</button>
+  <div class="card"><h2>My Rules</h2>
+  <p class="sub">Edit any rule in plain words, then tap Save on that rule.</p>
+  <div class="goldnote">Saved changes apply to new products and new campaigns going forward. They never change a live ad by themselves — a live change still needs your clear approval for that exact campaign.</div><div id="rulesList"></div>
+  <h3 style="margin-top:30px">Change history</h3>
+  <div id="ruleHistory"></div></div>
+</section>
+
+</main>
+<script>
+"use strict";
+var LS={products:"techsub_laptop_products",results:"techsub_laptop_results",rules:"techsub_laptop_rules_v2",history:"techsub_laptop_rule_history_v2",templates:"techsub_laptop_templates"};
+function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
+function store(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(n){return "₦"+Number(n).toLocaleString("en-NG",{maximumFractionDigits:0});}
+function parseAmount(s){var n=parseFloat(String(s||"").replace(/[^0-9.]/g,""));return isNaN(n)?null:n;}
+var STEP_NAMES=["Landing page","Order form","Image creatives","Ad copy","Video prompts","Ads live"];
+
+var gearlight={id:"gearlight-example",name:"GearLight S1000 LED Tactical Flashlight",example:true,
+ price:"₦30,000 = 1 flashlight, ₦55,000 = 2 flashlights, ₦75,000 = 3 flashlights",
+ delivery:"Free delivery nationwide · Pay on delivery",maxCost:"4000",adAccount:"ZOT S22 2 ACCT",page:"Shopify",
+ pixel:"Midas Pixel 3",budget:"₦10,000 per campaign per day",placements:"Facebook Feed only",
+ steps:["done","done","done","done","done","done"],created:"Example",
+ price1:"30000",price2:"55000",price3:"75000",
+ details:"Selling point: lights up a whole dark area, not just the road. Prices: 1 flashlight ₦30,000, 2 flashlights ₦55,000, 3 flashlights ₦75,000.",
+ stepDetails:[
+  "3 landing pages live on Value Store (value.valuemall.com.ng): GearLight, GearLight 2 and GearLight 3.",
+  "Fluent Form ID 6 on Value Store. Package options: 1 FLASHLIGHT + FREE DELIVERY = ₦30,000 · 2 = ₦55,000 · 3 = ₦75,000. Tested by John and working.",
+  "1080×1080 creatives made, no prices on them. In the live ads: creative 9 (power cut), creative 8 (forest beam), creative 10 (car at night).",
+  "3 angles written: 1) Scared of the dark? — power cut at home. 2) Worried about security? — dark compound. 3) Drive at night? — keep one in the car.",
+  "2 video prompts written from Facebook Ad Library long-running videos studied 11 Dec 2026: Wuben X4 (ran ~350 days), Yxc headlamp (active ~166 days), Vital Reset stun torch (active ~60 days, ₦27,900 POD). Video 1 = features tour. Video 2 = real-life benefit story: dark compound / power cut at night, torch lights the whole area, man gets home safe. Both under 1 minute, very easy words, with the what-you-need list. No prices in either video.",
+  "All 3 campaigns published 11 Dec 2026, ₦10,000/day each (₦30,000/day total), Facebook Feed only, men 25–60. ₦0 spent at publish; first results check still to come."]};
+var products=load(LS.products,null);
+if(!products){products=[gearlight];store(LS.products,products);}
+products.forEach(function(pr){if(pr.example&&!pr.stepDetails){Object.assign(pr,gearlight);}});
+var results=load(LS.results,[]);
+var uploadedTemplates=load(LS.templates,[]);
+var selectedTemplate="";
+
+/* ---------- navigation ---------- */
+function go(name){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active");});
+  document.getElementById("view-"+name).classList.add("active");
+  if(name==="progress")renderProgress();
+  if(name==="running")renderRunning();
+  if(name==="results"){renderCampaignCards();renderResultProducts();renderResults();}
+  if(name==="rules")renderRules();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"));});});
+document.getElementById("rocket").addEventListener("click",function(){
+  var r=this;r.classList.remove("launch");void r.offsetWidth;r.classList.add("launch");
+  setTimeout(function(){r.classList.remove("launch");},1300);
+});
+
+/* ---------- templates ---------- */
+var TPL_COLORS=[["#1450c8","#e01f2d"],["#0b2f7a","#1450c8"],["#e01f2d","#0b2f7a"],["#102a6b","#e01f2d"],["#1450c8","#102a6b"],["#b30f1d","#1450c8"],["#0b2f7a","#e01f2d"],["#1450c8","#e01f2d"]];
+function phoneMock(i){
+  var c=TPL_COLORS[(i-1)%8];
+  var img = i===8
+    ? '<div class="ph-img empty">Image slot<br>(no photo)</div><div class="ph-price">₦35,000 — 1 bottle<br>₦65,000 — 2 bottles<br>₦100,000 — 3 bottles</div>'
+    : '<div class="ph-img" style="background:linear-gradient(150deg,'+c[0]+','+c[1]+')">▣</div><div class="ph-line"></div><div class="ph-line short"></div>';
+  return '<span class="phone"><span class="ph-head" style="background:'+c[0]+'">● ● ●</span>'+
+    '<span class="ph-line red"></span><span class="ph-line short"></span>'+img+
+    '<span class="ph-btn" style="background:'+c[1]+'">ORDER NOW</span></span>';
+}
+function renderTemplates(){
+  var grid=document.getElementById("templateGrid"),html="";
+  for(var i=1;i<=8;i++){
+    html+='<button type="button" class="tpl'+(selectedTemplate==="Template "+i?" selected":"")+'" data-tpl="Template '+i+'" aria-label="Choose Template '+i+'">'+phoneMock(i)+'<span class="tlabel">Template '+i+'</span></button>';
+  }
+  uploadedTemplates.forEach(function(t,idx){
+    var name="Your uploaded template"+(uploadedTemplates.length>1?" "+(idx+1):"");
+    html+='<button type="button" class="tpl'+(selectedTemplate===name?" selected":"")+'" data-tpl="'+esc(name)+'" aria-label="Choose '+esc(name)+'">'+phoneMock(2)+'<span class="tlabel">'+esc(name)+'</span><span class="hint">'+esc(t)+'</span></button>';
+  });
+  grid.innerHTML=html;
+  grid.querySelectorAll(".tpl").forEach(function(b){b.addEventListener("click",function(){
+    selectedTemplate=b.getAttribute("data-tpl");
+    document.getElementById("templateChosen").textContent="Chosen: "+selectedTemplate;
+    renderTemplates();
+  });});
+}
+renderTemplates();
+document.getElementById("addTplLink").addEventListener("click",function(){
+  var v=document.getElementById("tplLink").value.trim();if(!v)return;
+  uploadedTemplates.push(v);store(LS.templates,uploadedTemplates);
+  document.getElementById("tplLink").value="";renderTemplates();showMsg("formMsg","ok","Your template was added to the picker above. Tap its picture to choose it.");
+});
+document.getElementById("tplFile").addEventListener("change",function(){
+  if(!this.files.length)return;
+  uploadedTemplates.push(this.files[0].name);store(LS.templates,uploadedTemplates);
+  renderTemplates();showMsg("formMsg","ok","Your template file name was saved and added to the picker above. Tap its picture to choose it.");
+});
+document.getElementById("pFile").addEventListener("change",function(){
+  if(this.files.length)document.getElementById("pFileName").textContent="Chosen file: "+this.files[0].name+" (only the name is stored — nothing is uploaded).";
+});
+document.querySelectorAll(".struct").forEach(function(cb){
+  cb.addEventListener("change",function(){
+    document.getElementById("gender"+cb.value).classList.toggle("show",cb.checked);
+  });
+});
+document.getElementById("togLink").addEventListener("click",function(){
+  this.classList.add("on");document.getElementById("togFile").classList.remove("on");
+  document.getElementById("linkBox").style.display="block";document.getElementById("fileBox").style.display="none";});
+document.getElementById("togFile").addEventListener("click",function(){
+  this.classList.add("on");document.getElementById("togLink").classList.remove("on");
+  document.getElementById("linkBox").style.display="none";document.getElementById("fileBox").style.display="block";});
+document.querySelectorAll("[data-stepgo]").forEach(function(b){b.addEventListener("click",function(){
+  document.getElementById(b.getAttribute("data-stepgo")).scrollIntoView({behavior:"smooth",block:"start"});});});
+function setStructs(on){document.querySelectorAll(".struct").forEach(function(cb){
+  cb.checked=on;document.getElementById("gender"+cb.value).classList.toggle("show",on);});}
+document.getElementById("tickAll").addEventListener("click",function(){setStructs(true);});
+document.getElementById("clearAll").addEventListener("click",function(){setStructs(false);});
+document.getElementById("noTemplate").addEventListener("click",function(){
+  selectedTemplate="No picture — agent, use my usual way";
+  document.getElementById("templateChosen").textContent="Chosen: "+selectedTemplate;renderTemplates();});
+function showMsg(id,kind,text){var m=document.getElementById(id);m.className="msg show "+kind;m.textContent=text;m.scrollIntoView({behavior:"smooth",block:"center"});}
+function radioVal(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:"";}
+
+/* ---------- save product ---------- */
+document.getElementById("productForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=function(id){return document.getElementById(id).value.trim();};
+  var missing=[];
+  if(!v("pAdAccount"))missing.push("Ad Account");
+  if(!v("pPage"))missing.push("Facebook Page");
+  if(!v("pBudget"))missing.push("Budgeting per day");
+  var structs=[];
+  document.querySelectorAll(".struct:checked").forEach(function(cb){
+    var g=radioVal("gender"+cb.value);
+    if(!g)missing.push("Men only / Women only for Structure "+cb.value);
+    var s={structure:"Structure "+cb.value,gender:g};
+    if(cb.value==="3"){s.media=radioVal("struct3media");if(!s.media)missing.push("Two videos / Two images for Structure 3");}
+    structs.push(s);
+  });
+  if(missing.length){
+    showMsg("formMsg","err","Please fill in the compulsory ad setup first — still empty: "+missing.join(", ")+". Nothing was saved yet.");
+    return;
+  }
+  var file=document.getElementById("pFile");
+  var product={id:"p"+Date.now(),name:v("pName")||"Unnamed product",link:v("pLink"),
+    fileName:file.files.length?file.files[0].name:"",
+    price:[v("pPrice1"),v("pPrice2"),v("pPrice3")].filter(Boolean).join(", "),
+    price1:v("pPrice1"),price2:v("pPrice2"),price3:v("pPrice3"),discount:v("pDiscount"),
+    email:v("pEmail"),whatsapp:v("pWhatsapp"),delivery:v("pDelivery"),info:v("pInfo"),note:v("pNote"),
+    thankyou:v("pThankyou"),adAccount:v("pAdAccount"),page:v("pPage"),pixel:v("pPixel"),
+    budget:v("pBudget"),startAgent:document.getElementById("startAgent").checked,
+    maxCost:v("pMaxCost"),structures:structs,template:selectedTemplate,
+    steps:["not","not","not","not","not","not"],created:new Date().toLocaleDateString("en-GB")};
+  products.push(product);store(LS.products,products);
+  showMsg("formMsg","ok","Saved! “"+product.name+"” is now in Check Progress. When all 6 steps are done, it will appear in Running Products.");
+  this.reset();document.getElementById("pEmail").value="techshubdigitals7833@gmail.com";
+  document.getElementById("pDelivery").value="Free delivery nationwide · Pay on delivery";
+  document.getElementById("startAgent").checked=true;
+  selectedTemplate="";document.getElementById("templateChosen").textContent="No template chosen yet.";
+  document.querySelectorAll(".subchoice").forEach(function(s){s.classList.remove("show");});
+  renderTemplates();
+});
+
+/* ---------- progress ---------- */
+function doneCount(p){return p.steps.filter(function(s){return s==="done";}).length;}
+/* List only: name + simple summary line. Full progress details open
+   only when a product is tapped — same pattern as Running Products. */
+function renderProgress(){
+  var el=document.getElementById("progressList");
+  if(!products.length){el.innerHTML='<p class="empty">No products yet. Add one from the welcome page.</p>';return;}
+  el.innerHTML=products.map(function(p){
+    var d=doneCount(p);
+    return '<button type="button" class="step" style="margin:12px 0" data-progress="'+esc(p.id)+'">'+
+      '<span><b>'+esc(p.name)+'</b><br><small>'+d+' of 6 done · '+Math.round(d/6*100)+'%</small></span>'+
+      '<span class="state">Open ›</span></button>';
+  }).join("");
+  el.querySelectorAll("[data-progress]").forEach(function(b){b.addEventListener("click",function(){
+    var p=products.filter(function(x){return x.id===b.getAttribute("data-progress");})[0];if(!p)return;
+    showProgressDetail(p);
+  });});
+}
+function showProgressDetail(p){
+  var el=document.getElementById("progressList");
+  var d=doneCount(p);
+  var steps=p.steps.map(function(s,i){
+    var label=s==="done"?"Done":s==="working"?"Working":"Not started";
+    var icon=s==="done"?"✓":s==="working"?"…":String(i+1);
+    var det=(p.stepDetails&&p.stepDetails[i])?'<p class="stepdetail">'+esc(p.stepDetails[i])+'</p>':"";
+    return '<button type="button" class="step '+s+'" data-pid="'+esc(p.id)+'" data-step="'+i+'"><span class="badge">'+icon+'</span>'+esc(STEP_NAMES[i])+'<span class="state">'+label+'</span></button>'+det;
+  }).join("");
+  var tiles=[p.price1,p.price2,p.price3].map(function(pr,i){
+    var n=parseAmount(pr);return n?'<span class="tile">Buy '+(i+1)+' '+money(n)+'</span>':"";}).join("");
+  el.innerHTML='<button type="button" class="backbtn" id="progressBack">← Back to Check Progress</button>'+
+    '<div class="card" style="margin:16px 0"><h3>'+esc(p.name)+'</h3>'+
+    (tiles?'<div class="tiles">'+tiles+'</div>':"")+
+    (p.delivery?'<p><b>'+esc(p.delivery)+'</b></p>':"")+
+    (p.details?'<p>'+esc(p.details)+'</p>':"")+
+    '<div class="progressbar"><i style="width:'+Math.round(d/6*100)+'%"></i></div>'+
+    '<b>Progress — '+d+' of 6 done · '+Math.round(d/6*100)+'%</b><div class="steps">'+steps+'</div></div>';
+  document.getElementById("progressBack").addEventListener("click",renderProgress);
+  el.querySelectorAll(".step").forEach(function(b){b.addEventListener("click",function(){
+    var q=products.filter(function(x){return x.id===b.getAttribute("data-pid");})[0];if(!q)return;
+    var i=Number(b.getAttribute("data-step"));
+    q.steps[i]=q.steps[i]==="not"?"working":q.steps[i]==="working"?"done":"not";
+    store(LS.products,products);showProgressDetail(q);
+  });});
+  window.scrollTo(0,0);
+}
+
+/* ---------- running ---------- */
+function runningDetail(p){
+  var steps='<p><b>Steps:</b> '+STEP_NAMES.map(function(n,i){
+    return esc(n)+" — "+(p.steps[i]==="done"?"Done":p.steps[i]==="working"?"Working":"Not started");}).join(" · ")+'</p>';
+  if(p.example){
+    return '<div class="detail"><p class="center"><span class="livebadge">Ads live</span></p>'+
+    '<p class="center"><b>3 campaigns running · waiting for first results check</b></p>'+
+    '<div class="progressbar"><i style="width:100%"></i></div><p class="center"><b>6 of 6 steps done</b></p>'+steps+
+    '<p><b>Prices:</b> ₦30,000 = 1 flashlight · ₦55,000 = 2 flashlights · ₦75,000 = 3 flashlights</p>'+
+    '<p><b>Delivery:</b> Free delivery nationwide · Pay on delivery</p>'+
+    '<p><b>Maximum cost per purchase:</b> ₦4,000</p>'+
+    '<p><b>Ad account:</b> ZOT S22 2 ACCT · <b>Facebook Page:</b> Shopify · <b>Pixel:</b> Midas Pixel 3</p>'+
+    '<p><b>Budget:</b> ₦10,000 per campaign per day · <b>Placements:</b> Facebook Feed only</p>'+
+    '<div class="campaign"><b>GEARLIGHT TEST 1 - DETAILED CBO</b> — Live — preparing<br>Angle 1: “Scared of the dark?”<br>Headline: —<br>CTA: —</div>'+
+    '<div class="campaign"><b>GEARLIGHT TEST 2 - STATES ABO</b> — Live — ad set in review<br>Angle 2: “Worried about security?”<br>Headline: LIGHT UP THE WHOLE DARK AREA<br>CTA: Order Now · 9 states · men 25–60</div>'+
+    '<div class="campaign"><b>GEARLIGHT TEST 3 - NIGERIA ABO</b> — Live — preparing<br>Angle 3: “Drive at night?”<br>Headline: KEEP ONE IN YOUR CAR — PAY ON DELIVERY<br>CTA: Shop Now · Nigeria-wide</div>'+
+    '<p><b>Results so far:</b> spend ₦0 · clicks 0 · purchases 0</p>'+
+    '<p class="hint center">This is example data from John’s live GearLight test. Results here are for testing only and do NOT update live ads.</p></div>';
+  }
+  var structs=(p.structures||[]).map(function(x){return esc(x.structure)+" ("+esc(x.gender)+(x.media?", "+esc(x.media):"")+")";}).join("; ");
+  var mine=results.filter(function(r){return r.productId===p.id;});
+  var res=mine.length?mine.slice().reverse().map(function(r){
+      return esc(r.date)+": spend "+money(r.spend)+" · clicks "+esc(r.clicks)+" · purchases "+esc(r.purchases);}).join("<br>")
+    :"No results saved yet.";
+  return '<div class="detail"><div class="progressbar"><i style="width:100%"></i></div>'+
+    '<p class="center"><b>6 of 6 steps done</b></p>'+steps+
+    (p.price?'<p><b>Price:</b> '+esc(p.price)+'</p>':'')+
+    (p.delivery?'<p><b>Delivery:</b> '+esc(p.delivery)+'</p>':'')+
+    (p.maxCost?'<p><b>Maximum cost per order:</b> '+esc(p.maxCost)+'</p>':'')+
+    '<p><b>Ad account:</b> '+esc(p.adAccount)+' · <b>Facebook Page:</b> '+esc(p.page)+' · <b>Pixel:</b> '+esc(p.pixel)+'</p>'+
+    '<p><b>Budgeting per day:</b> '+esc(p.budget)+'</p>'+
+    (structs?'<p><b>Campaign structures:</b> '+structs+'</p>':'')+
+    (p.template?'<p><b>Template:</b> '+esc(p.template)+'</p>':'')+
+    '<p><b>Results:</b><br>'+res+'</p></div>';
+}
+function renderRunning(){
+  var el=document.getElementById("runningList");
+  var running=products.filter(function(p){return doneCount(p)===6;});
+  if(!running.length){el.innerHTML='<p class="empty">Nothing running yet. A product appears here when all 6 steps are done in Check Progress.</p>';return;}
+  el.innerHTML=running.map(function(p){
+    var summary=p.example?"3 campaigns running · waiting for first results check":"6 of 6 steps done · ads running";
+    return '<button type="button" class="step" style="margin:12px 0" data-running="'+esc(p.id)+'">'+
+      '<span><b>'+esc(p.name)+'</b><br><small>'+esc(summary)+'</small></span>'+
+      '<span class="state">Open ›</span></button>';
+  }).join("");
+  el.querySelectorAll("[data-running]").forEach(function(b){b.addEventListener("click",function(){
+    var p=products.filter(function(x){return x.id===b.getAttribute("data-running");})[0];if(!p)return;
+    el.innerHTML='<button type="button" class="backbtn" id="runningBack">← Back to running products</button>'+
+      '<h3 style="margin-top:18px">'+esc(p.name)+'</h3>'+runningDetail(p);
+    document.getElementById("runningBack").addEventListener("click",renderRunning);
+    window.scrollTo(0,0);
+  });});
+}
+
+/* ---------- results ---------- */
+function renderResultProducts(){
+  var sel=document.getElementById("rProduct"),cur=sel.value;
+  sel.innerHTML=products.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>';}).join("");
+  if(cur)sel.value=cur;
+  var d=document.getElementById("rDate");
+  if(!d.value)d.value=new Date().toISOString().slice(0,10);
+}
+function verdictFor(r){
+  if(!r.purchases)return{cls:"",text:"No purchases yet, so there is no cost per purchase."};
+  var cpp=r.spend/r.purchases;
+  if(r.maxCost==null)return{cls:"",text:"Cost per purchase: "+money(cpp)+". No maximum was set for this product."};
+  return cpp<=r.maxCost
+    ?{cls:"under",text:"Cost per purchase: "+money(cpp)+" — Under your maximum ("+money(r.maxCost)+") ✓"}
+    :{cls:"over",text:"Cost per purchase: "+money(cpp)+" — Over your maximum ("+money(r.maxCost)+") ✕"};
+}
+function renderResults(){
+  var el=document.getElementById("resultsList");
+  if(!results.length){el.innerHTML='<p class="empty">No results saved yet.</p>';return;}
+  el.innerHTML=results.slice().reverse().map(function(r){
+    var vd=verdictFor(r);
+    return '<div class="result"><b>'+esc(r.productName)+'</b> — '+esc(r.date)+'<br>'+
+      'Spend '+money(r.spend)+' · Clicks '+esc(r.clicks)+' · Purchases '+esc(r.purchases)+' · Impressions '+esc(r.impressions)+
+      '<div class="verdict '+vd.cls+'">'+esc(vd.text)+'</div></div>';
+  }).join("");
+}
+document.getElementById("resultForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var p=products.filter(function(x){return x.id===document.getElementById("rProduct").value;})[0];
+  if(!p){showMsg("resultMsg","err","Add a product first, then come back to add results.");return;}
+  var num=function(id){var n=parseFloat(document.getElementById(id).value);return isNaN(n)?0:n;};
+  var r={productId:p.id,productName:p.name,date:document.getElementById("rDate").value||new Date().toISOString().slice(0,10),
+    spend:num("rSpend"),clicks:num("rClicks"),purchases:num("rPurchases"),impressions:num("rImpressions"),
+    maxCost:parseAmount(p.maxCost)};
+  results.push(r);store(LS.results,results);renderResults();
+  var vd=verdictFor(r);
+  showMsg("resultMsg",vd.cls==="over"?"err":"ok","Saved for "+p.name+". "+vd.text);
+});
+
+function renderCampaignCards(){
+  var names=["GEARLIGHT TEST 1 - DETAILED CBO","GEARLIGHT TEST 2 - STATES ABO","GEARLIGHT TEST 3 - NIGERIA ABO"];
+  document.getElementById("campaignCards").innerHTML=
+   '<h3 style="margin-top:24px">GearLight S1000 LED Tactical Flashlight</h3>'+
+   names.map(function(n){
+    return '<div class="campaign" style="text-align:center"><b>'+n+'</b>'+
+     '<div class="metrics"><div class="metric">Spent<b>—</b></div><div class="metric">Purchases<b>—</b></div>'+
+     '<div class="metric">Cost per click<b>—</b></div><div class="metric">Cost per order<b>—</b></div></div>'+
+     '<p class="verdict">No results yet</p>'+
+     '<p class="hint">Ads were published at ₦0 spent. Tap Check results now for the first real numbers.</p></div>';
+   }).join("");
+}
+document.getElementById("checkNow").addEventListener("click",function(){
+  showMsg("adMsg","ok","Test copy only: this button does not fetch live data here. On the live dashboard it checks the real ad results. Use Muse chat alongside this laptop copy for the first real numbers.");});
+document.getElementById("emailReport").addEventListener("click",function(){
+  showMsg("adMsg","ok","Test copy only: no email was sent from this laptop copy. On the live dashboard the report is emailed to johnsam8843@gmail.com.");});
+
+/* ---------- rules ---------- */
+var DEFAULT_RULES=[["Audience", "Age 25 to 60. Ask the owner each time, for each product, whether the ads should show to men only or women only — never assume. This choice applies to all three campaign structures."], ["Campaign structure", "Three campaign structures, ticked per product — all three, or only one. 1) Detailed Targeting: whole Nigeria, age 25-60, men only or women only as the owner chooses (ask each time, never assume), Facebook Feed + Reels + Video Feeds only, budget at ad set level (ABO), detailed targeting: Engaged Shoppers, Online Shopping, Frequent Travelers, Facebook Access / Facebook mobile user. 2) Zero Targeting: whole Nigeria, age 25-60, men only or women only as chosen, Facebook Feed + Reels + Video Feeds only, budget at campaign level (CBO), no detailed targeting. 3) Test Structure: 1 campaign, 1 ad set, 2 ads (two videos the owner provides, or two images the agent generates), budget at campaign level (CBO), only Lagos, Delta, Rivers, Cross River, Abuja (FCT), Kaduna, Kano, Osun and Oyo, age 25-60, men only or women only as chosen, all Facebook placements."], ["Placement", "Depends on the campaign structure ticked: Detailed Targeting and Zero Targeting show only on Facebook Feed, Facebook Reels and Facebook Video Feeds; Test Structure shows on all Facebook placements."], ["CTA", "Shop Now or Order Now — agent picks the one that fits the ad. Turn OFF all Facebook recommendations."], ["Creative", "3–4 image creatives per product, 1080×1080, full product photo with a small in-use thumbnail. NEVER put prices on creatives. Check Facebook Ad Library first and learn from long-running similar ads — never copy their image, branding or text."], ["Form", "Use the same order form template for every product. Change only the form name, the email notification name/subject (product name), and the package options: '[quantity] [product] + FREE DELIVERY = ₦[price]'."], ["Landing", "The owner chooses the landing page template by tapping its picture. The picker shows only Elementor template file samples (Template 1 to Template 8 — named by number only, never by the product in the sample) plus any templates the owner uploaded themselves. Live customer pages are never shown as samples. Build directly on that template — change content only, never the template styling. Template 8 pricing is naira only: One Bottle ₦35,000, Two Bottles ₦65,000, Three Bottles ₦100,000. Hero: catchy feeling headline first, then a big clear product image, both visible on the first screen. All text centred, headings in CAPS, more photos than text, big full-width images, fit to phone screen with no sideways scrolling. WhatsApp is conditional per product: show the WhatsApp number only if the owner attached one for that product. No watermarked images."], ["Ad copy", "Call the buyer out directly at the start (e.g. 'Are you a car owner? This device is for you.'). Build copy on real situations the buyer actually faces — power cuts, night driving, security, being stranded — never guesswork. Always 3 different angles per product."], ["Video", "For every product, first check Facebook Ad Library for similar ads (same type of product with a different brand, or same brand with a different variation — never the same brand + same product). Pick the ones running for a long time, watch and study the video, then write TWO detailed video prompts under 1 minute each: Video 1 shows the product features, Video 2 shows how it helps in real life. Very easy plain words, short sentences, and always include the 'what you need to give the video generator' list."], ["Maximum cost per order", "Maximum cost per PURCHASE, per product — never cost per click. GearLight: ₦4,000. Each new product asks for its own maximum; never assume one."], ["Do-not-order disclaimer", "PLEASE DO NOT ORDER FOR THIS PRODUCT IF YOU WON'T BE SERIOUS TO RECEIVE OR PAY ON DELIVERY, PLEASE WE BEG YOU, WE SPENT MONEY YO DELIVER TO YOU FOR FREE AND ORDERING WITHOUT RECEIVING IS A LOSS FOR US"], ["Monitoring email", "Monitoring results go to johnsam8843@gmail.com. Order emails go to techshubdigitals7833@gmail.com."], ["Weekly limit (for the future hosted version)", "Each user may build only 3 products per week (Monday 00:00 to Sunday 23:59 WAT). The 4th build is blocked before any AI work runs. This laptop copy does not enforce the limit — it is for testing only."]];
+var rules=load(LS.rules,null);
+if(!rules||rules.length!==DEFAULT_RULES.length){rules=DEFAULT_RULES.map(function(r){return{title:r[0],text:r[1]};});store(LS.rules,rules);}
+var ruleHistory=load(LS.history,[]);
+function renderRules(){
+  var el=document.getElementById("rulesList");
+  el.innerHTML=rules.map(function(r,i){
+    return '<div class="card rule" style="margin:16px 0"><h3>'+esc(r.title)+'</h3>'+
+      '<textarea id="rule-'+i+'" aria-label="'+esc(r.title)+'">'+esc(r.text)+'</textarea>'+
+      '<button type="button" class="savebtn" data-rule="'+i+'">Save</button>'+
+      '<div class="msg" id="ruleMsg-'+i+'" role="status"></div></div>';
+  }).join("");
+  el.querySelectorAll("[data-rule]").forEach(function(b){b.addEventListener("click",function(){
+    var i=Number(b.getAttribute("data-rule"));
+    var text=document.getElementById("rule-"+i).value;
+    if(text===rules[i].text){showMsg("ruleMsg-"+i,"ok","No change to save — the rule is already saved like this.");return;}
+    rules[i].text=text;store(LS.rules,rules);
+    ruleHistory.push({title:rules[i].title,text:text,when:new Date().toLocaleString("en-GB")});
+    store(LS.history,ruleHistory);renderHistory();
+    showMsg("ruleMsg-"+i,"ok","Saved. “"+rules[i].title+"” was updated and added to the change history below.");
+  });});
+  renderHistory();
+}
+function renderHistory(){
+  var el=document.getElementById("ruleHistory");
+  if(!ruleHistory.length){el.innerHTML='<p class="empty">No changes yet. Your starting rules are the setup you confirmed.</p>';return;}
+  el.innerHTML='<ul class="history">'+ruleHistory.slice().reverse().map(function(h){
+    return '<li><b>'+esc(h.title)+'</b> changed on '+esc(h.when)+'<br>'+esc(h.text)+'</li>';
+  }).join("")+'</ul>';
+}
+</script>
+</body>
+</html>
