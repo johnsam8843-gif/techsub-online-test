@@ -1,0 +1,17 @@
+# Render Blueprint — TEST ONLY, free plan, $0.
+# Deploy it from the Render dashboard (see SETUP.md). Nothing in this file
+# contains a password, token or connection string. DATABASE_URL is set by
+# John in the Render dashboard after he creates the free Neon database.
+services:
+  - type: web
+    name: techsub-online-test
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false

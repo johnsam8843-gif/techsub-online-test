@@ -1,0 +1,1 @@
+{"dependencies":{"pg":"^8.13.1"},"description":"TEST ONLY — free Render + Neon test copy of the TechSub Marketing Agent dashboard. No live ads, no Facebook/WordPress calls, no email, no AI key.","engines":{"node":">=20"},"main":"server.js","name":"techsub-online-test","private":true,"scripts":{"start":"node server.js"},"type":"commonjs","version":"0.1.0"}
