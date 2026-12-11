@@ -2,6 +2,9 @@
 # Deploy it from the Render dashboard (see SETUP.md). Nothing in this file
 # contains a password, token or connection string. DATABASE_URL is set by
 # John in the Render dashboard after he creates the free Neon database.
+# TEST_LOGIN_PASSWORD is likewise set ONLY in the Render dashboard
+# (Environment tab) — it must never be written in this file, in code,
+# or in chat. If it is not set, nobody can log in to the test site.
 services:
   - type: web
     name: techsub-online-test
@@ -14,4 +17,6 @@ services:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
+        sync: false
+      - key: TEST_LOGIN_PASSWORD
         sync: false

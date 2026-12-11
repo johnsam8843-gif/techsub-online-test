@@ -46,7 +46,13 @@ You now have the code on GitHub. Render will read it from there.
    - **Key:** `DATABASE_URL`
    - **Value:** paste the Neon connection string you copied in Step 1.
    - Click **Save**.
-6. Click **Create Web Service**. Render will build it (a few minutes). Wait until it says **Live**.
+6. Still under **Environment Variables**, click **Add Environment Variable** again — this is the login password for the test site:
+   - **Key:** `TEST_LOGIN_PASSWORD`
+   - **Value:** choose a strong password yourself — something long that only you know. Type it in yourself in the Render dashboard.
+   - Click **Save**.
+   - **Do NOT send this password to Muse in chat, and do NOT put it in any file.** Muse must never see it. If you forget it, you can change it here in Render any time (then redeploy) — there is no "forgot password" on the test site.
+   - If you skip this step, the site will still deploy, but nobody can log in: the login page will say the owner still needs to set the password.
+7. Click **Create Web Service**. Render will build it (a few minutes). Wait until it says **Live**.
 
 ## Step 3 — Open your test website
 
@@ -55,10 +61,12 @@ Your website address will look like this:
 
 That is the *pattern* — Render gives you the exact address on the service page. If that name is already taken, Render will add a small suffix; use whatever address Render shows you.
 
-Open it in your browser. You should see the same TechSub front page: TECHSUB MARKETING AGENT, BUILD - Run Ads and Scale, Welcome, and What are you doing today?
+Open it in your browser. You will first see a login page: **TECHSUB MARKETING AGENT — "Enter password to continue"**. Type the `TEST_LOGIN_PASSWORD` you set in Step 2 and click **Log in**. Then you will see the same TechSub front page: TECHSUB MARKETING AGENT, BUILD - Run Ads and Scale, Welcome, and What are you doing today?
 
-To check the test is healthy, open **`https://techsub-online-test.onrender.com/health`** — it should show `{"ok":true,...}`.
-To check the database, open **`/api/status`** on the same address — it will say whether Neon is connected. It never shows your password.
+Anyone else who opens the address sees only that login page — no dashboard, no products, no results — until they type the password. To log out, use the **Log out** button at the top of the dashboard. The login lasts 24 hours, then you log in again. After 5 wrong passwords in 5 minutes from the same place, logins are locked out for 5 minutes.
+
+To check the test is healthy, open **`https://techsub-online-test.onrender.com/health`** — it should show `{"ok":true,...}`. That one page stays public on purpose, so Render can check the site is alive.
+To check the database, first log in, then open **`/api/status`** on the same address — it will say whether Neon is connected. It never shows your password. Without logging in, `/api/status` is denied.
 
 ---
 
